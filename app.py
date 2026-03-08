@@ -148,7 +148,7 @@ elif page == "Region Browser":
                 if genes:
                     genes_df = pd.DataFrame([
                         {
-                            "Gene": g.get("display_name", g.get("id", "N/A")),
+                            "Gene": g.get("external_name", g.get("id", "N/A")),
                             "ID": g.get("id", "N/A"),
                             "Start": g.get("start", 0),
                             "End": g.get("end", 0),
@@ -223,9 +223,12 @@ elif page == "Variant Analysis":
                     if variants:
                         variant_df = pd.DataFrame([
                             {
-                                "Position": v.get("position", 0),
-                                "Reference": v.get("ref", ""),
-                                "Alternate": ", ".join(v.get("alt", []))
+                                "ID": v.get("id", "N/A"),
+                                "Position": v.get("start", 0),
+                                "End": v.get("end", 0),
+                                "Reference": v.get("alleles", [""])[0] if v.get("alleles") else "",
+                                "Alternate": v.get("alleles", [""])[1] if v.get("alleles") and len(v.get("alleles", [])) > 1 else "",
+                                "Consequence": v.get("consequence_type", "N/A")
                             }
                             for v in variants
                         ])

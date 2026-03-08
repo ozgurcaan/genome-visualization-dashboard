@@ -96,16 +96,19 @@ def plot_variant_track(
     colors = {"SNP": "#E91E63", "INS": "#FF9800", "DEL": "#9C27B0"}
     
     for variant in variants:
-        pos = variant.get("position", 0)
-        ref = variant.get("ref", "")
-        alt = variant.get("alt", [])
+        pos = variant.get("start", 0)
+        alleles = variant.get("alleles", [])
+        ref = alleles[0] if alleles else ""
+        alt = alleles[1] if len(alleles) > 1 else ""
         
-        if len(ref) > len(alt) or (len(ref) == 1 and len(alt[0]) == 1):
+        if not ref or not alt:
             vtype = "SNP"
-        elif len(alt[0]) > len(ref):
+        elif len(ref) > len(alt):
+            vtype = "DEL"
+        elif len(alt) > len(ref):
             vtype = "INS"
         else:
-            vtype = "DEL"
+            vtype = "SNP"
         
         color = colors.get(vtype, "#607D8B")
         
@@ -198,7 +201,7 @@ def plot_variant_density(
         )
         return fig
     
-    positions = [v.get("position", 0) for v in variants]
+    positions = [v.get("start", 0) for v in variants]
     
     fig = go.Figure()
     

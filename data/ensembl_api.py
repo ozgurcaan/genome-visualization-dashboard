@@ -53,9 +53,13 @@ class EnsemblAPI:
         species: Optional[str] = None
     ) -> List[Dict]:
         sp = species or self.species
-        endpoint = f"variation/{sp}/region/{chromosome}:{start}-{end}"
-        data = self._get(endpoint)
-        return data.get("mapped_VariationFeature", [])
+        endpoint = f"overlap/region/{sp}/{chromosome}:{start}-{end}?feature=variation"
+        try:
+            return self._get(endpoint)
+        except Exception as e:
+            if "region not found" in str(e).lower():
+                return []
+            raise
     
     def get_overlap_region(
         self,
@@ -64,9 +68,8 @@ class EnsemblAPI:
         end: int,
         feature_type: str = "gene"
     ) -> List[Dict]:
-        endpoint = f"overlap/region/{self.species}/{chromosome}:{start}-{end}"
-        params = {"feature_type": feature_type}
-        return self._get(endpoint, params)
+        endpoint = f"overlap/region/{self.species}/{chromosome}:{start}-{end}?feature={feature_type}"
+        return self._get(endpoint)
     
     def get_comparative_species(self) -> List[Dict]:
         endpoint = "info/compara/species"

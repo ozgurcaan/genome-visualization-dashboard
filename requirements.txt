@@ -5,4 +5,4 @@ pygenomeviz>=0.4.4
 matplotlib>=3.7.0
 plotly>=5.18.0
 requests>=2.31.0
-pyvcf3>=2.3.0
+pyvcf3>=1.0.0
